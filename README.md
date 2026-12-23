@@ -1,20 +1,39 @@
-# Wumpus World
+<h1 align="center">Wumpus World</h1>
 
-![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB)
-![pygame-ce](https://img.shields.io/badge/pygame--ce-2D%20game-5AB0FF)
-![Status: complete](https://img.shields.io/badge/status-complete-7EE092)
+<p align="center">
+  A 2D pixel-art take on the classic AI puzzle, built in Python with pygame-ce.<br>
+  Explore a hidden cave yourself, or watch an AI agent reason its way to the gold.
+</p>
 
-A 2D pixel-art take on the classic AI puzzle **Wumpus World**, built in Python with pygame-ce. Explore a dark, hidden cave yourself, or watch an AI agent reason its way to the gold one logical step at a time.
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.12%2B-3776AB" alt="Python 3.12+">
+  <img src="https://img.shields.io/badge/pygame--ce-2D%20game-5AB0FF" alt="pygame-ce">
+  <img src="https://img.shields.io/badge/status-complete-7EE092" alt="Status: complete">
+  <img src="https://img.shields.io/badge/type-semester%20project-FFD34D" alt="Semester project">
+</p>
 
-![Wumpus World main menu](docs/screenshots/Menu.png)
+<p align="center">
+  <img src="docs/screenshots/Menu.png" alt="Wumpus World main menu" width="800">
+</p>
 
-> **Status:** Complete. Human mode, AI agent mode, map generation and evaluation are all working.
+## Contents
+
+- [About this project](#about-this-project)
+- [Features](#features)
+- [How the game works](#how-the-game-works)
+- [How the AI agent thinks](#how-the-ai-agent-thinks)
+- [Screenshots](#screenshots)
+- [Getting started](#getting-started)
+- [Project structure](#project-structure)
+- [Roadmap](#roadmap)
+- [Inspiration and credits](#inspiration-and-credits)
+- [Author](#author)
 
 ## About this project
 
-This is my semester project. It turns a classic artificial intelligence problem into a playable game: an agent that cannot see the map has to work out where danger is from small clues, and decide where it is safe to move.
+This is my semester project. It turns a classic artificial intelligence problem into a game you can actually play: an explorer who can't see the map has to work out where danger is from small clues, and decide where it is safe to step next.
 
-The look and feel are inspired by indie 2D games and game engines, especially the pixel-art games shared on [itch.io](https://itch.io/) and [ADD YOUR SECOND INSPIRATION HERE]. The goal was a game that feels fun to play, not only a classroom demo.
+I wanted it to feel like a real indie game, not only a classroom demo. The look and feel are inspired by the pixel-art games shared on [itch.io](https://itch.io/) and by the clean, readable game icons of [Kenney's Game Icons](https://kenney.nl/assets/game-icons).
 
 ## Features
 
@@ -38,7 +57,18 @@ You enter a dark cave at the bottom-left square. Somewhere inside are bottomless
 | **Bump** | You walked into a wall. |
 | **Scream** | Your arrow killed the Wumpus. |
 
-Grab the gold and climb out at the start square to win. Falling into a pit or walking into the Wumpus ends the game. The exact scoring and coordinate rules are written in `docs/conventions.md`.
+Grab the gold and climb out at the start square to win. Falling into a pit or walking into the Wumpus ends the game. The exact scoring and coordinate rules are written in [`docs/conventions.md`](docs/conventions.md).
+
+## How the AI agent thinks
+
+The agent plays by the same rules as a human. It only ever sees percepts, never the hidden map.
+
+1. **Sense:** on each new square it records what it feels.
+2. **Clear squares:** no breeze means none of the neighbouring squares has a pit, and no stench means none has the Wumpus.
+3. **Find danger:** when a breeze or stench can only come from one square, that square must be dangerous.
+4. **Decide:** it moves to squares it has shown to be safe, and the reasoning panel explains every choice as it happens.
+
+This is the classic knowledge-based agent from AI textbooks, turned into something you can watch step by step.
 
 ## Screenshots
 
@@ -96,11 +126,15 @@ Keeping them apart means the agent can't cheat, and the rules can be tested with
 - [x] Art, animation and sound
 - [x] Evaluation across many seeds
 
-## Credits
+## Inspiration and credits
 
-- Font: [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by CodeMan38, SIL Open Font License
-- Art and sound effects: [ADD SOURCES HERE]
+- **[itch.io](https://itch.io/):** the indie 2D and pixel-art games that inspired the look and feel.
+- **[Kenney's Game Icons](https://kenney.nl/assets/game-icons):** inspiration for the clean, readable icon style. Kenney's assets are free to use under the CC0 public domain licence.
+- **Font:** [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by CodeMan38, under the SIL Open Font License.
+- **Pixel art and sound effects:** created for this project.
 
 ## Author
 
-**M. Jaffer**: semester project. GitHub: [Jaffer-29](https://github.com/Jaffer-29)
+**M. Jaffer**: semester project
+
+GitHub: [Jaffer-29](https://github.com/Jaffer-29)
