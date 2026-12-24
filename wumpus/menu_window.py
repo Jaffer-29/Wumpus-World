@@ -17,8 +17,6 @@ POPUPS = {"How to play": ["Find the gold, grab it and walk back to (1,1) to win.
                           "+1000 back home with gold, -1000 death, -1 each action, -10 arrow."],
           "Credits": ["Wumpus World: Interactive Edition",
                       "SP25-BCS-031  M. Jaffer",
-                      "SP25-BCS-045  Shahid Aziz",
-                      "SP25-BCS-020  Muneer Ahmed Mir",
                       "Made with Python and pygame-ce"],
           "Tileset": []
           }
